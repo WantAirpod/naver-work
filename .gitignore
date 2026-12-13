@@ -6,4 +6,5 @@ vite.config.ts.*
 *.tar.gz
 .env
 export-*.json
-import-data.cjs.vercel
+import-data.cjs
+.vercel
