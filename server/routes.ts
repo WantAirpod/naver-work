@@ -1,7 +1,6 @@
 import type { Express } from "express";
-import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertTaskSchema, insertCommentSchema, insertTaskPrSchema, insertTaskRelationSchema, insertFavoriteLinkSchema, insertTodoSchema, insertQuizQuestionSchema } from "@shared/schema";
+import { insertTaskSchema, insertCommentSchema, insertTaskPrSchema, insertTaskRelationSchema, insertFavoriteLinkSchema, insertTodoSchema, insertQuizQuestionSchema } from "../shared/schema";
 import { z } from "zod";
 
 // drizzle-zod는 date 문자열 컬럼에 형식 없는 z.string()만 생성하므로 직접 검증한다.
@@ -37,10 +36,7 @@ const createTaskSchema = insertTaskSchema.extend({
   deployDate: ymdSchema.nullable().optional(),
 });
 
-export async function registerRoutes(
-  httpServer: Server,
-  app: Express
-): Promise<Server> {
+export async function registerRoutes(app: Express): Promise<Express> {
   app.get("/api/tasks", async (_req, res) => {
     const tasks = await storage.getTasks();
     res.json(tasks);
@@ -303,5 +299,5 @@ export async function registerRoutes(
     res.status(204).send();
   });
 
-  return httpServer;
+  return app;
 }

@@ -1,5 +1,5 @@
 import { db } from "./db";
-import { tasks, comments, taskRelations } from "@shared/schema";
+import { tasks, comments, taskRelations } from "../shared/schema";
 import { sql } from "drizzle-orm";
 
 export async function seedDatabase() {

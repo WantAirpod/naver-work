@@ -20,7 +20,7 @@ import {
   type InsertTodo,
   type QuizQuestion,
   type InsertQuizQuestion,
-} from "@shared/schema";
+} from "../shared/schema";
 import { db } from "./db";
 import { eq, or, and, asc, sql } from "drizzle-orm";
 
